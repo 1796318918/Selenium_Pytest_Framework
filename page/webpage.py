@@ -24,7 +24,7 @@ class WebPage(object):
         self.driver.set_page_load_timeout(60)
         try:
             self.driver.get(url)
-            self.driver.implicitly_wait(10)
+            # self.driver.implicitly_wait(10)
             log.info("打开网页：%s" % url)
         except TimeoutException:
             raise TimeoutException("打开%s超时，请检查网络或网址服务器！" % url)
@@ -60,8 +60,10 @@ class WebPage(object):
 
     def input_text(self, locator, txt):
         """输入，先清空"""
-        sleep(0.5)
-        ele = self.find_element(locator)
+        # sleep(0.5)
+        # ele = self.find_element(locator)
+        ele = self.element_locator(lambda *args: self.wait.until(
+            EC.element_to_be_clickable(args)), locator)
         ele.clear()
         ele.send_keys(txt)
         log.info("输入文本：{}".format(txt))
@@ -86,4 +88,4 @@ class WebPage(object):
     def refresh(self):
         """F5 刷新"""
         self.driver.refresh()
-        self.driver.implicitly_wait(30)
+        # self.driver.implicitly_wait(30)
