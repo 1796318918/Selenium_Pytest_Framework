@@ -55,7 +55,7 @@ class ConfigManager(object):
     @property
     def ini_file(self):
         """配置文件"""
-        ini_file = os.path.join(self.BASE_DIR, "config", "config", "config.ini")
+        ini_file = os.path.join(self.BASE_DIR, "config", "config.ini")
         if not os.path.exists(ini_file):
             raise FileNotFoundError("配置文件 %s 不存在！" % ini_file)
         return ini_file
